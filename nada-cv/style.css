@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nada Salah Elfeky - Data Analyst | HR Specialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.7; 
+            color: #1f2937; 
+            background: #f8fafc; 
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .hero { 
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); 
+            color: white; 
+            text-align: center; 
+            padding: 8rem 0 6rem; 
+        }
+        .hero h1 { 
+            font-size: clamp(3.5rem, 7vw, 5.5rem); 
+            font-weight: 700; 
+            margin-bottom: 1rem; 
+        }
+        .role { 
+            font-size: 1.4rem; 
+            font-weight: 400; 
+            opacity: 0.95; 
+            margin-bottom: 3rem; 
+        }
+        .hero-contact { 
+            display: flex; 
+            justify-content: center; 
+            gap: 2rem; 
+            flex-wrap: wrap; 
+        }
+        .contact-link { 
+            color: white; 
+            text-decoration: none; 
+            padding: 1rem 2.5rem; 
+            font-weight: 500; 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 50px; 
+            transition: all 0.3s ease; 
+        }
+        .contact-link:hover { 
+            background: rgba(255,255,255,0.2); 
+            transform: translateY(-3px); 
+        }
+        .section { padding: 6rem 0; }
+        h2 { 
+            text-align: center; 
+            font-size: 2.5rem; 
+            font-weight: 600; 
+            margin-bottom: 4rem; 
+            color: #1f2937; 
+        }
+        .skills-section { background: white; }
+        .skills-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 2rem; 
+        }
+        .skill-card { 
+            background: white; 
+            padding: 3rem 2.5rem; 
+            border-radius: 20px; 
+            text-align: center; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08); 
+            border: 1px solid rgba(59,130,246,0.1); 
+            transition: all 0.4s ease; 
+        }
+        .skill-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 40px 80px rgba(0,0,0,0.15); 
+            border-color: #3b82f6; 
+        }
+        .skill-card h3 { 
+            color: #3b82f6; 
+            font-size: 1.5rem; 
+            font-weight: 600; 
+            margin-bottom: 1rem; 
+        }
+        .projects-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+            gap: 3rem; 
+        }
+        .project-card { 
+            background: white; 
+            border-radius: 24px; 
+            overflow: hidden; 
+            box-shadow: 0 25px 70px rgba(0,0,0,0.1); 
+            transition: all 0.4s ease; 
+        }
+        .project-card:hover { 
+            transform: translateY(-12px); 
+            box-shadow: 0 50px 100px rgba(0,0,0,0.15); 
+        }
+        .project-header { 
+            background: linear-gradient(135deg, #3b82f6, #1e40af); 
+            color: white; 
+            padding: 2.5rem; 
+            text-align: center; 
+        }
+        .project-header h3 { font-size: 1.4rem; font-weight: 600; }
+        .project-body { padding: 3rem; }
+        .project-body p { margin-bottom: 1.2rem; color: #4b5563; }
+        .project-btn { 
+            background: linear-gradient(135deg, #3b82f6, #1e40af); 
+            color: white; 
+            border: none; 
+            padding: 1.2rem 3rem; 
+            border-radius: 50px; 
+            font-size: 1.1rem; 
+            font-weight: 500; 
+            cursor: pointer; 
+            width: 100%; 
+            margin-top: 1.5rem; 
+            transition: all 0.3s ease; 
+        }
+        .project-btn:hover { transform: scale(1.02); }
+        .contact-section { 
+            background: linear-gradient(135deg, #3b82f6, #1e40af); 
+            color: white; 
+        }
+        .contact-section h2 { color: white; }
+        .contact-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 2rem; 
+            margin-top: 3rem; 
+        }
+        .contact-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 1.5rem; 
+            padding: 2.5rem; 
+            background: rgba(255,255,255,0.1); 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 20px; 
+            transition: all 0.3s ease; 
+            font-size: 1.1rem; 
+            font-weight: 500; 
+        }
+        .contact-item:hover { 
+            background: rgba(255,255,255,0.2); 
+            transform: translateY(-5px); 
+        }
+        .contact-icon { font-weight: 600; min-width: 80px; }
+        footer { 
+            background: #1f2937; 
+            color: #9ca3af; 
+            text-align: center; 
+            padding: 3rem 0; 
+            font-size: 0.95rem; 
+        }
+        @media (max-width: 768px) { 
+            .hero-contact { flex-direction: column; gap: 1.5rem; }
+            .projects-grid, .skills-grid, .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <h1>Nada Salah Elfeky</h1>
+            <p class="role">Data Analyst | HR Specialist</p>
+            <div class="hero-contact">
+                <a href="mailto:nadasalah2202@gmail.com" class="contact-link">Email</a>
+                <a href="https://www.linkedin.com/in/nada-salah-5a9136250" target="_blank" class="contact-link">LinkedIn</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About Me</h2>
+            <p>I am a Data Analyst with a strong analytical mindset and a background in business and HR processes. I help organizations turn raw data into clear, actionable insights that support better decision-making across different business functions.</p>
+            <p>I work with SQL, Excel, Power BI, and data visualization tools to clean, analyze, and interpret data, uncover trends, and build reports that answer real business questions.</p>
+            <p>I combine data analysis skills with business and HR awareness, enabling me to deliver insights that are practical, relevant, and aligned with organizational goals.</p>
+        </div>
+    </section>
+
+    <section id="skills" class="section skills-section">
+        <div class="container">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>SQL</h3>
+                    <p>Queried databases to analyze customer behavior and extract insights.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Power BI</h3>
+                    <p>Built interactive dashboards for sales insights and trend analysis.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Excel</h3>
+                    <p>Pivot Tables, Power Query, VLOOKUP for data cleaning & analysis.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>SAP ERP</h3>
+                    <p>Data handling, reporting, business process support.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Data Viz</h3>
+                    <p>Charts & dashboards to communicate insights clearly.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Python</h3>
+                    <p>Pandas, NumPy for data analysis (basics).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3>Phone Search Analysis</h3>
+                    </div>
+                    <div class="project-body">
+                        <p><strong>Problem:</strong> Analyze Amazon phone data to identify top-selling brands and compare sales, ratings, prices.</p>
+                        <p><strong>Tools:</strong> Microsoft Excel</p>
+                        <p><strong>Steps:</strong
